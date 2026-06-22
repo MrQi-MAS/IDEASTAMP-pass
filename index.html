@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Idea Stamp — ตรายาง นามบัตร ถ่ายเอกสาร</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;700;800&family=Kanit:wght@700;800&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --c: #00AEEF;   /* Cyan */
+    --m: #EC008C;   /* Magenta */
+    --y: #FFF200;   /* Yellow */
+    --k: #231F20;   /* Key/Black */
+    --white: #FFFFFF;
+    --ink-dark: #1a1a2e;
+    --ink-mid: #2d2d44;
+    --surface: #f8f8fc;
+    --border: rgba(0,0,0,0.08);
+    --radius: 16px;
+    --font-th: 'Sarabun', sans-serif;
+    --font-head: 'Kanit', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-th);
+    background: var(--white);
+    color: var(--ink-dark);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 2px solid var(--border);
+    padding: 0 1.5rem;
+  }
+  .nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+  .nav-logo img {
+    height: 44px;
+    width: 44px;
+    object-fit: contain;
+    border-radius: 8px;
+  }
+  .nav-logo span {
+    font-family: var(--font-head);
+    font-size: 1.3rem;
+    font-weight: 800;
+    background: linear-gradient(90deg, var(--c), var(--m));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .nav-links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--ink-mid);
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--m); }
+  .nav-cta {
+    background: var(--m);
+    color: white !important;
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-weight: 700 !important;
+  }
+  .nav-cta:hover { background: #c4006e !important; color: white !important; }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    background: var(--ink-dark);
+    overflow: hidden;
+    padding: 80px 1.5rem 72px;
+    text-align: center;
+  }
+  /* CMYK dot pattern background */
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(0,174,239,0.18) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(236,0,140,0.18) 0%, transparent 50%),
+      radial-gradient(circle at 50% 80%, rgba(255,242,0,0.12) 0%, transparent 50%),
+      radial-gradient(circle at 10% 80%, rgba(236,0,140,0.1) 0%, transparent 40%),
+      radial-gradient(circle at 90% 70%, rgba(0,174,239,0.12) 0%, transparent 40%);
+    pointer-events: none;
+  }
+  /* Halftone dots top right */
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    width: 320px;
+    height: 320px;
+    background-image: radial-gradient(circle, rgba(255,242,0,0.35) 2px, transparent 2px);
+    background-size: 20px 20px;
+    pointer-events: none;
+  }
+  .hero-inner {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(0,174,239,0.15);
+    border: 1px solid rgba(0,174,239,0.4);
+    color: var(--c);
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 50px;
+    margin-bottom: 1.2rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-family: var(--font-head);
+    font-size: clamp(2.2rem, 6vw, 3.6rem);
+    font-weight: 800;
+    color: white;
+    line-height: 1.15;
+    margin-bottom: 0.6rem;
+  }
+  .hero h1 .accent-c { color: var(--c); }
+  .hero h1 .accent-m { color: var(--m); }
+  .hero-sub {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.72);
+    margin-bottom: 2rem;
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero-btns {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    display: inline-block;
+    background: var(--m);
+    color: white;
+    font-weight: 700;
+    font-family: var(--font-th);
+    font-size: 1rem;
+    padding: 14px 32px;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: transform 0.15s, background 0.2s;
+  }
+  .btn-primary:hover { background: #c4006e; transform: translateY(-2px); }
+  .btn-outline {
+    display: inline-block;
+    background: transparent;
+    color: white;
+    font-weight: 600;
+    font-family: var(--font-th);
+    font-size: 1rem;
+    padding: 13px 28px;
+    border-radius: 50px;
+    border: 2px solid rgba(255,255,255,0.35);
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--c); background: rgba(0,174,239,0.1); }
+
+  /* ── CMYK STRIP ── */
+  .cmyk-strip {
+    display: flex;
+    height: 8px;
+  }
+  .cmyk-strip span {
+    flex: 1;
+  }
+  .cmyk-strip .s-c { background: var(--c); }
+  .cmyk-strip .s-m { background: var(--m); }
+  .cmyk-strip .s-y { background: var(--y); }
+  .cmyk-strip .s-k { background: var(--k); }
+
+  /* ── SECTION ── */
+  section { padding: 72px 1.5rem; }
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  .section-label {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  .label-c { color: var(--c); }
+  .label-m { color: var(--m); }
+  .label-y { color: #b8a000; }
+  .label-k { color: var(--k); }
+
+  .section-title {
+    font-family: var(--font-head);
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 800;
+    color: var(--ink-dark);
+    line-height: 1.25;
+    margin-bottom: 0.5rem;
+  }
+  .section-desc {
+    color: #555;
+    font-size: 1rem;
+    max-width: 520px;
+    margin-bottom: 2.5rem;
+  }
+
+  /* ── FEATURES / USP ── */
+  .usp-section { background: var(--surface); }
+  .usp-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.25rem;
+    margin-top: 2.5rem;
+  }
+  .usp-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    border: 1.5px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .usp-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+  .usp-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+  }
+  .ic-c { background: rgba(0,174,239,0.12); }
+  .ic-m { background: rgba(236,0,140,0.12); }
+  .ic-y { background: rgba(255,242,0,0.25); }
+  .ic-k { background: rgba(35,31,32,0.08); }
+  .usp-card h3 { font-family: var(--font-head); font-size: 1.05rem; font-weight: 700; color: var(--ink-dark); }
+  .usp-card p { font-size: 0.9rem; color: #666; line-height: 1.6; }
+
+  /* ── SERVICES ── */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+  .service-card {
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 2px solid var(--border);
+    background: white;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .service-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.1); }
+  .service-card-top {
+    height: 6px;
+  }
+  .top-c { background: var(--c); }
+  .top-m { background: var(--m); }
+  .top-k { background: var(--k); }
+  .service-card-body { padding: 1.5rem; }
+  .service-icon { font-size: 2.4rem; margin-bottom: 0.75rem; }
+  .service-card h3 {
+    font-family: var(--font-head);
+    font-size: 1.3rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    color: var(--ink-dark);
+  }
+  .service-card p { color: #555; font-size: 0.95rem; margin-bottom: 1rem; line-height: 1.7; }
+  .service-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 50px;
+  }
+  .tag-c { background: rgba(0,174,239,0.12); color: #006fa3; }
+  .tag-m { background: rgba(236,0,140,0.12); color: #b0006b; }
+  .tag-k { background: rgba(35,31,32,0.08); color: #333; }
+
+  /* ── GALLERY ── */
+  .gallery-section { background: var(--ink-dark); color: white; }
+  .gallery-section .section-title { color: white; }
+  .gallery-section .section-desc { color: rgba(255,255,255,0.65); }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+  .gallery-item {
+    border-radius: 12px;
+    overflow: hidden;
+    aspect-ratio: 1;
+    position: relative;
+    cursor: pointer;
+    background: #2d2d44;
+  }
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s;
+    display: block;
+  }
+  .gallery-item:hover img { transform: scale(1.06); }
+  .gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    display: flex;
+    align-items: flex-end;
+    padding: 1rem;
+  }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+  .gallery-overlay span {
+    color: white;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  /* ── PRICING ── */
+  .pricing-section { background: var(--surface); }
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+  .price-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    border: 2px solid var(--border);
+    position: relative;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .price-card:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(0,0,0,0.09); }
+  .price-card.featured {
+    border-color: var(--m);
+    box-shadow: 0 0 0 1px var(--m);
+  }
+  .price-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--m);
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 50px;
+    white-space: nowrap;
+  }
+  .price-header { margin-bottom: 1.25rem; }
+  .price-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+  .price-title {
+    font-family: var(--font-head);
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--ink-dark);
+  }
+  .price-sub { font-size: 0.85rem; color: #888; }
+  .price-amount {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    margin: 0.75rem 0 1.25rem;
+  }
+  .price-from { font-size: 0.85rem; color: #888; }
+  .price-num {
+    font-family: var(--font-head);
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--ink-dark);
+  }
+  .price-num.clr-m { color: var(--m); }
+  .price-unit { font-size: 0.85rem; color: #888; }
+  .price-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .price-list li {
+    font-size: 0.9rem;
+    color: #555;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .price-list li::before {
+    content: '✓';
+    font-weight: 700;
+    font-size: 0.8rem;
+    color: white;
+    background: var(--c);
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .price-note {
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.8rem;
+    color: #999;
+  }
+
+  /* ── CONTACT ── */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    margin-top: 2.5rem;
+  }
+  @media (max-width: 640px) {
+    .contact-grid { grid-template-columns: 1fr; }
+  }
+  .contact-info { display: flex; flex-direction: column; gap: 1.25rem; }
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.25rem;
+    background: var(--surface);
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    transition: border-color 0.2s;
+  }
+  .contact-item:hover { border-color: var(--c); }
+  .contact-dot {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+  .contact-item h4 { font-weight: 700; font-size: 0.9rem; color: #888; margin-bottom: 2px; }
+  .contact-item p, .contact-item a {
+    font-weight: 600;
+    color: var(--ink-dark);
+    font-size: 1rem;
+    text-decoration: none;
+  }
+  .contact-item a:hover { color: var(--m); }
+
+  .contact-map {
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 2px solid var(--border);
+    background: var(--surface);
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 0.75rem;
+    color: #888;
+    font-size: 0.9rem;
+  }
+  .contact-map .map-icon { font-size: 2.5rem; }
+
+  /* ── SOCIAL BUTTONS ── */
+  .social-row {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .social-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: transform 0.15s, opacity 0.2s;
+  }
+  .social-btn:hover { transform: translateY(-2px); opacity: 0.88; }
+  .btn-fb { background: #1877F2; color: white; }
+  .btn-shopee { background: #EE4D2D; color: white; }
+  .btn-line { background: #06C755; color: white; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--k);
+    color: rgba(255,255,255,0.7);
+    padding: 2rem 1.5rem;
+    text-align: center;
+  }
+  .footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+  .footer-logo {
+    font-family: var(--font-head);
+    font-size: 1.4rem;
+    font-weight: 800;
+    background: linear-gradient(90deg, var(--c), var(--m));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .footer-links {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .footer-links a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--c); }
+  .footer-copy { font-size: 0.82rem; color: rgba(255,255,255,0.35); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hero { padding: 60px 1.25rem 56px; }
+    section { padding: 52px 1.25rem; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 480px) {
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 0.6rem; }
+    .pricing-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <img src="https://raw.githubusercontent.com/MrQi-MAS/IDEASTAMP-pass/main/logo.jpg" alt="Idea Stamp Logo" onerror="this.style.display='none'" />
+      <span>Idea Stamp</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#services">บริการ</a></li>
+      <li><a href="#gallery">ผลงาน</a></li>
+      <li><a href="#pricing">ราคา</a></li>
+      <li><a href="#contact" class="nav-cta">ติดต่อเรา</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- CMYK STRIP -->
+<div class="cmyk-strip">
+  <span class="s-c"></span>
+  <span class="s-m"></span>
+  <span class="s-y"></span>
+  <span class="s-k"></span>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">🖨️ พิมพ์งานคุณภาพ • ส่งทั่วไทย</div>
+    <h1>
+      <span class="accent-c">ตรายาง</span> &amp; <span class="accent-m">นามบัตร</span><br />
+      ครบจบในที่เดียว
+    </h1>
+    <p class="hero-sub">รับทำตรายาง นามบัตร และถ่ายเอกสารคุณภาพสูง ราคาถูก ทำเร็ว ส่งพัสดุทั่วประเทศไทย</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">สั่งซื้อเลย</a>
+      <a href="#gallery" class="btn-outline">ดูผลงาน</a>
+    </div>
+  </div>
+</section>
+
+<!-- USP -->
+<section class="usp-section">
+  <div class="container">
+    <span class="section-label label-c">ทำไมต้องเลือกเรา</span>
+    <h2 class="section-title">จุดเด่นของ Idea Stamp</h2>
+    <div class="usp-grid">
+      <div class="usp-card">
+        <div class="usp-icon ic-m">⚡</div>
+        <h3>ทำเร็ว รับด่วน</h3>
+        <p>งานด่วนพิเศษรับได้ พร้อมส่งให้ถึงมือคุณอย่างรวดเร็ว</p>
+      </div>
+      <div class="usp-card">
+        <div class="usp-icon ic-c">🚚</div>
+        <h3>ส่งพัสดุทั่วไทย</h3>
+        <p>สั่งออนไลน์ ส่งถึงบ้านทุกจังหวัดทั่วประเทศ ปลอดภัย</p>
+      </div>
+      <div class="usp-card">
+        <div class="usp-icon ic-y">💰</div>
+        <h3>ราคาถูก คุ้มค่า</h3>
+        <p>ราคาเป็นกันเอง คุณภาพงานพิมพ์มาตรฐาน ไม่มีค่าใช้จ่ายซ่อนเร้น</p>
+      </div>
+      <div class="usp-card">
+        <div class="usp-icon ic-k">🏆</div>
+        <h3>คุณภาพสูง</h3>
+        <p>ใช้วัสดุคุณภาพดี งานสวย คมชัด พิมพ์ละเอียดทุกชิ้นงาน</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <span class="section-label label-m">บริการของเรา</span>
+    <h2 class="section-title">รับทำครบทุกงานพิมพ์</h2>
+    <p class="section-desc">ให้เราดูแลงานพิมพ์ของคุณตั้งแต่ต้นจนจบ ครบในที่เดียว</p>
+    <div class="services-grid">
+
+      <div class="service-card">
+        <div class="service-card-top top-c"></div>
+        <div class="service-card-body">
+          <div class="service-icon">🔷</div>
+          <h3>ตรายาง</h3>
+          <p>รับทำตรายางทุกประเภท ทั้งตรายางหมึกในตัว ตรายางด้ามไม้ ตรายางบริษัท ตรายางลายเซ็น แบบมาตรฐานและแบบพิเศษ</p>
+          <div class="service-tags">
+            <span class="tag tag-c">หมึกในตัว</span>
+            <span class="tag tag-c">ด้ามไม้</span>
+            <span class="tag tag-c">บริษัท / ห้างร้าน</span>
+            <span class="tag tag-c">ลายเซ็น</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-card-top top-m"></div>
+        <div class="service-card-body">
+          <div class="service-icon">🟣</div>
+          <h3>นามบัตร</h3>
+          <p>รับออกแบบและพิมพ์นามบัตร กระดาษหลายแบบ ทั้งมาตรฐาน อาร์ตการ์ด ลามิเนต UV เงา-ด้าน พร้อมดีไซน์ให้ฟรี</p>
+          <div class="service-tags">
+            <span class="tag tag-m">อาร์ตการ์ด</span>
+            <span class="tag tag-m">ลามิเนต UV</span>
+            <span class="tag tag-m">ออกแบบฟรี</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-card-top top-k"></div>
+        <div class="service-card-body">
+          <div class="service-icon">📄</div>
+          <h3>ถ่ายเอกสาร & พิมพ์งาน</h3>
+          <p>บริการถ่ายเอกสาร พิมพ์เอกสาร สแกน เข้าเล่ม รับงานหน้าร้านและทางออนไลน์ รวดเร็ว ถูกต้อง</p>
+          <div class="service-tags">
+            <span class="tag tag-k">ขาว-ดำ / สี</span>
+            <span class="tag tag-k">เข้าเล่ม</span>
+            <span class="tag tag-k">สแกนเอกสาร</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section" id="gallery">
+  <div class="container">
+    <span class="section-label" style="color: var(--c);">ผลงานของเรา</span>
+    <h2 class="section-title">ตัวอย่างงานที่ผ่านมา</h2>
+    <p class="section-desc">งานคุณภาพจริง รูปผลงานจริง ไม่ตกแต่ง</p>
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <img src="https://raw.githubusercontent.com/MrQi-MAS/IDEASTAMP-pass/main/1.jpg" alt="ผลงาน 1" loading="lazy" />
+        <div class="gallery-overlay"><span>ผลงานตรายาง</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://raw.githubusercontent.com/MrQi-MAS/IDEASTAMP-pass/main/2.jpg" alt="ผลงาน 2" loading="lazy" />
+        <div class="gallery-overlay"><span>ผลงานตรายาง</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://raw.githubusercontent.com/MrQi-MAS/IDEASTAMP-pass/main/3.jpg" alt="ผลงาน 3" loading="lazy" />
+        <div class="gallery-overlay"><span>ผลงานนามบัตร</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://raw.githubusercontent.com/MrQi-MAS/IDEASTAMP-pass/main/4.jpg" alt="ผลงาน 4" loading="lazy" />
+        <div class="gallery-overlay"><span>ผลงานนามบัตร</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://raw.githubusercontent.com/MrQi-MAS/IDEASTAMP-pass/main/5.jpg" alt="ผลงาน 5" loading="lazy" />
+        <div class="gallery-overlay"><span>ผลงาน</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://raw.githubusercontent.com/MrQi-MAS/IDEASTAMP-pass/main/6.jpg" alt="ผลงาน 6" loading="lazy" />
+        <div class="gallery-overlay"><span>ผลงาน</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://raw.githubusercontent.com/MrQi-MAS/IDEASTAMP-pass/main/7.jpg" alt="ผลงาน 7" loading="lazy" />
+        <div class="gallery-overlay"><span>ผลงาน</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://raw.githubusercontent.com/MrQi-MAS/IDEASTAMP-pass/main/8.jpg" alt="ผลงาน 8" loading="lazy" />
+        <div class="gallery-overlay"><span>ผลงาน</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-section" id="pricing">
+  <div class="container">
+    <span class="section-label label-c">ราคา</span>
+    <h2 class="section-title">ราคาเริ่มต้น</h2>
+    <p class="section-desc">ราคาโดยประมาณ สอบถามราคาที่แน่นอนได้ที่ช่องทางติดต่อด้านล่าง</p>
+    <div class="pricing-grid">
+
+      <div class="price-card">
+        <div class="price-header">
+          <div class="price-icon">🔷</div>
+          <div class="price-title">ตรายางหมึกในตัว</div>
+          <div class="price-sub">Shiny / Trodat / Colop</div>
+        </div>
+        <div class="price-amount">
+          <span class="price-from">เริ่มต้น</span>
+          <span class="price-num">xxx</span>
+          <span class="price-unit">บาท</span>
+        </div>
+        <ul class="price-list">
+          <li>ขนาดมาตรฐาน 38×14 มม.</li>
+          <li>หมึกในตัว เปลี่ยนหมึกได้</li>
+          <li>อายุการใช้งานยาวนาน</li>
+          <li>รับด่วนได้</li>
+        </ul>
+        <p class="price-note">* ราคาขึ้นอยู่กับขนาดและยี่ห้อ</p>
+      </div>
+
+      <div class="price-card featured">
+        <div class="price-badge">⭐ ขายดี</div>
+        <div class="price-header">
+          <div class="price-icon">🟣</div>
+          <div class="price-title">นามบัตร</div>
+          <div class="price-sub">อาร์ตการ์ด 2 หน้า พร้อมออกแบบ</div>
+        </div>
+        <div class="price-amount">
+          <span class="price-from">100 ใบ</span>
+          <span class="price-num clr-m">xxx</span>
+          <span class="price-unit">บาท</span>
+        </div>
+        <ul class="price-list">
+          <li>กระดาษอาร์ตการ์ด 350g</li>
+          <li>พิมพ์สี 4 สี ทั้ง 2 หน้า</li>
+          <li>ออกแบบฟรี</li>
+          <li>ลามิเนตเงา/ด้านได้</li>
+        </ul>
+        <p class="price-note">* ราคาขึ้นอยู่กับจำนวนและวัสดุ</p>
+      </div>
+
+      <div class="price-card">
+        <div class="price-header">
+          <div class="price-icon">📄</div>
+          <div class="price-title">ถ่ายเอกสาร</div>
+          <div class="price-sub">ขาว-ดำ และสี</div>
+        </div>
+        <div class="price-amount">
+          <span class="price-from">เริ่มต้น</span>
+          <span class="price-num">x</span>
+          <span class="price-unit">บาท/แผ่น</span>
+        </div>
+        <ul class="price-list">
+          <li>ถ่ายขาว-ดำ / สี</li>
+          <li>สแกนเอกสาร</li>
+          <li>เข้าเล่มสไปรัล</li>
+          <li>พิมพ์ขนาด A4 / A3</li>
+        </ul>
+        <p class="price-note">* สอบถามราคาเพิ่มเติมได้เลย</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <span class="section-label label-m">ติดต่อเรา</span>
+    <h2 class="section-title">พร้อมให้บริการ</h2>
+    <p class="section-desc">สอบถาม สั่งซื้อ หรือส่งแบบไฟล์มาได้เลยทุกช่องทาง</p>
+
+    <div class="contact-grid">
+      <div class="contact-info">
+
+        <div class="contact-item">
+          <div class="contact-dot ic-m">📞</div>
+          <div>
+            <h4>เบอร์โทรศัพท์</h4>
+            <a href="tel:0XX-XXX-XXXX">0XX-XXX-XXXX</a>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-dot ic-c">💬</div>
+          <div>
+            <h4>Line ID</h4>
+            <a href="https://line.me/ti/p/~YOURLINEID" target="_blank">@YOURLINEID</a>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-dot ic-k">📍</div>
+          <div>
+            <h4>ที่อยู่ร้าน</h4>
+            <p>กรุณาระบุที่อยู่ร้านที่นี่</p>
+          </div>
+        </div>
+
+        <div class="social-row">
+          <a href="https://web.facebook.com/ideastamp" target="_blank" class="social-btn btn-fb">
+            📘 Facebook
+          </a>
+          <a href="https://shopee.co.th/ideastamp" target="_blank" class="social-btn btn-shopee">
+            🛒 Shopee
+          </a>
+        </div>
+      </div>
+
+      <div class="contact-map">
+        <div class="map-icon">📍</div>
+        <p><strong>แผนที่ร้าน</strong></p>
+        <p style="font-size:0.8rem;">เพิ่มแผนที่ Google Maps ที่นี่<br/>หรือใส่รูปภาพแผนที่ร้าน</p>
+        <a href="https://maps.google.com" target="_blank" style="color: var(--c); font-weight:600; font-size:0.9rem; text-decoration:none;">เปิดใน Google Maps →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div class="cmyk-strip">
+  <span class="s-c"></span><span class="s-m"></span><span class="s-y"></span><span class="s-k"></span>
+</div>
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Idea Stamp</div>
+    <div class="footer-links">
+      <a href="#services">บริการ</a>
+      <a href="#gallery">ผลงาน</a>
+      <a href="#pricing">ราคา</a>
+      <a href="#contact">ติดต่อ</a>
+      <a href="https://web.facebook.com/ideastamp" target="_blank">Facebook</a>
+      <a href="https://shopee.co.th/ideastamp" target="_blank">Shopee</a>
+    </div>
+    <p class="footer-copy">© 2025 Idea Stamp · ตรายาง นามบัตร ถ่ายเอกสาร</p>
+  </div>
+</footer>
+
+</body>
+</html>
